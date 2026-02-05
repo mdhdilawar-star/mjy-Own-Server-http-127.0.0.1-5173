@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Realtime Video Editing Server</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Realtime Video Editing Server</h1>
+      <div class="project-row">
+        <input id="projectId" placeholder="Project ID" />
+        <button id="loadProject">Load Project</button>
+        <button id="saveProject">Save Project</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel">
+        <h2>Media Library</h2>
+        <input type="file" id="uploadInput" multiple accept="video/*,audio/*,image/*" />
+        <div class="url-import">
+          <input id="mediaUrl" placeholder="https://..." />
+          <button id="importUrl">Import URL</button>
+        </div>
+        <div class="url-import">
+          <input id="pixabayQuery" placeholder="Search Pixabay" />
+          <button id="searchPixabay">Search</button>
+        </div>
+        <ul id="mediaList"></ul>
+      </aside>
+
+      <section class="panel">
+        <h2>Timeline Editor</h2>
+        <div class="controls">
+          <button id="addClip">Add Selected Media to Timeline</button>
+          <label>Trim Start <input id="trimStart" type="number" value="0" min="0" step="0.1" /></label>
+          <label>Trim End <input id="trimEnd" type="number" value="0" min="0" step="0.1" /></label>
+        </div>
+        <ul id="timeline"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Preview Panel</h2>
+        <video id="preview" controls playsinline></video>
+        <p id="status"></p>
+      </section>
+    </main>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
