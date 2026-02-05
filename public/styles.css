@@ -1,0 +1,14 @@
+:root { font-family: Inter, Arial, sans-serif; color: #0f172a; }
+body { margin: 0; background: #f8fafc; }
+header { background: #0f172a; color: #fff; padding: 1rem; }
+.project-row { display: flex; gap: .5rem; }
+.layout { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 1rem; padding: 1rem; }
+.panel { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 2px 8px rgba(2, 6, 23, 0.08); }
+#mediaList, #timeline { list-style: none; padding: 0; margin: 0; max-height: 56vh; overflow: auto; }
+#mediaList li, #timeline li { border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: .5rem; padding: .5rem; cursor: pointer; }
+#mediaList li.selected { border-color: #2563eb; background: #eff6ff; }
+#preview { width: 100%; background: #020617; min-height: 220px; border-radius: 8px; }
+.url-import, .controls { display: flex; gap: .5rem; margin-bottom: .75rem; align-items: center; flex-wrap: wrap; }
+input, button { padding: .45rem .6rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+button { background: #2563eb; color: white; border: none; cursor: pointer; }
+@media (max-width: 1024px) { .layout { grid-template-columns: 1fr; } }
